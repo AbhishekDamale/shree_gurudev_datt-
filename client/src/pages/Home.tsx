@@ -65,7 +65,7 @@ const images = {
 const heroImage = { src: "/assets/hero-darshan.webp", alt: "फुलांनी सजलेले स्वयंभू श्री गुरुदेव दत्त", labelMr: "फुलांनी सजलेले मंगल दर्शन", labelEn: "A flower-adorned sacred darshan" };
 const yatraPoster = "/assets/yatra-poster.webp";
 const officialUpiId = "trust1756@iob";
-const GOOGLE_APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxktn3zJzfYJQYuPOWF5IU9heXpX_Nr9vr9hCHjggZdleSWM8Cafl5amvC6UtLyG9DShQ/exec";
+const GOOGLE_APPS_SCRIPT_WEB_APP_URL = "https://bnkibfwaqfthzzaaevnt.supabase.co/functions/v1/notice-board";
 const officialInstagramUrl = "https://www.instagram.com/swaya_shri_gurudatta_devasthan?knvt=MWVvNTljcWkxYXp1Zw==";
 const officialYoutubeUrl = "https://www.youtube.com/@swayambhudatta";
 const officialWhatsappGroupUrl = "https://chat.whatsapp.com/GsHc1EdvtC7BkrLNaKo6TE?s=cl&p=a&iam=2";

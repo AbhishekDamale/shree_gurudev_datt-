@@ -1,0 +1,16 @@
+{
+  "name": "स्वयंभू श्री गुरुदेव दत्त देवस्थान — शिंगवे केशव",
+  "short_name": "श्री गुरुदेव दत्त",
+  "description": "Swayambhu Shri Gurudev Datta Devasthan, Shingave Keshav — Darshan timings, Annual Yatra schedule, and Notice Board.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF3D7",
+  "theme_color": "#4A1811",
+  "icons": [
+    {
+      "src": "/assets/hero-darshan.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

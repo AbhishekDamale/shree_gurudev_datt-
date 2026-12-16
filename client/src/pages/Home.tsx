@@ -735,7 +735,7 @@ export default function Home() {
             </div>
 
             {/* Left-to-right marquee ticker */}
-            <div className="mt-1.5 w-full overflow-hidden">
+            <div className="mt-1.5 w-full overflow-hidden rounded-xl border border-[#c89b3c]/70 bg-[#fce08b] px-3 py-1.5 shadow-inner">
               {/* @ts-expect-error marquee is a legacy HTML element supported by browsers */}
               <marquee
                 direction="left"
@@ -763,8 +763,8 @@ export default function Home() {
       </section>
 
       <main id="main-content">
-        <section className="quick-actions-section content-container px-5 pt-5 lg:px-10">
-          <div className="quick-actions-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="quick-actions-section mx-auto max-w-7xl px-5 pt-6 lg:px-10">
+          <div className="quick-actions-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <a href="#darshan" className="quick-action-card quick-action-darshan"><Clock3 size={20} /><span><strong><Bi lang={lang} mr="दर्शन वेळ" en="Darshan hours" /></strong><small><Bi lang={lang} mr="सकाळी ५:३० ते रात्री ९:००" en="5:30 AM – 9:00 PM" /></small></span><ArrowUpRight size={15} /></a>
             <a href="#fair" className="quick-action-card quick-action-yatra"><CalendarDays size={20} /><span><strong><Bi lang={lang} mr="वार्षिक यात्रा" en="Annual yatra" /></strong><small><Bi lang={lang} mr="२३ डिसेंबर २०२६" en="23 December 2026" /></small></span><ArrowUpRight size={15} /></a>
             <a href="tel:9775757375" className="quick-action-card quick-action-call"><Phone size={20} /><span><strong><Bi lang={lang} mr="मंदिराशी संपर्क" en="Call the temple" /></strong><small>9775757375</small></span><ArrowUpRight size={15} /></a>
@@ -800,8 +800,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="story" className="story-section content-container px-5 py-14 lg:px-10 lg:py-32">
-          <div className="grid items-start gap-14 lg:grid-cols-[.8fr_1.2fr]">
+        <section id="story" className="story-section content-container px-5 py-12 lg:px-10 lg:py-16">
+          <div className="grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr]">
             <div className="relative lg:sticky lg:top-24">
               <SectionHeading lang={lang} eyebrow={lang === "mr" ? "कथा आणि परंपरा" : "Story & tradition"} title={lang === "mr" ? "स्वयंभू दर्शनाची कथा" : "The story of the divine appearance"} copy={lang === "mr" ? "उंबराच्या सावलीतून दत्तगुरूंचे दर्शन झाल्याची ही पवित्र परंपरा भक्तांच्या श्रद्धेतून पिढ्यान्‌पिढ्या जपली जाते." : "The sacred tradition of Dattaguru appearing beneath the Audumbar tree has been carried through generations by the faith of devotees."} />
               <button onClick={() => setVachhalaOpen(true)} className="story-profile-card group flex w-full items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none">
@@ -812,6 +812,25 @@ export default function Home() {
                   <p className="mt-2 text-xs font-bold text-[var(--accent-dark)]"><Bi lang={lang} mr="पूर्ण माहिती वाचा →" en="Read full profile →" /></p>
                 </div>
               </button>
+              <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-warm-light)] p-5 shadow-sm">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-dark)]">
+                  <Bi lang={lang} mr="१९६३ · स्थानाची वैशिष्ट्ये" en="1963 · Shrine Highlights" />
+                </p>
+                <ul className="mt-3 space-y-2.5 text-sm leading-6 text-[var(--muted-text)]">
+                  <li className="flex items-start gap-2">
+                    <Sparkles size={16} className="mt-1 shrink-0 text-[var(--accent-dark)]" />
+                    <span><Bi lang={lang} mr="सन १९६३ मध्ये वयाच्या १०व्या वर्षी औदुंबराखाली दिव्य प्रकाशदर्शन." en="Divine light vision beneath the Audumbar tree in 1963 at age 10." /></span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Heart size={16} className="mt-1 shrink-0 text-[var(--accent-dark)]" />
+                    <span><Bi lang={lang} mr="आजीवन ब्रह्मचर्य व अखंड दत्तसेवेची अखंड परंपरा." en="Lifelong celibacy and unbroken daily Datta worship & seva." /></span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Users size={16} className="mt-1 shrink-0 text-[var(--accent-dark)]" />
+                    <span><Bi lang={lang} mr="दर गुरुवारी व वार्षिक यात्रेत हजारो भाविकांची उपस्थिती." en="Thousands of devotees gather every Thursday and Annual Yatra." /></span>
+                  </li>
+                </ul>
+              </div>
             </div>
             <div className="space-y-5">
               <article className="story-panel rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-[0_14px_50px_rgba(77,24,20,.06)] md:p-10">
@@ -824,21 +843,21 @@ export default function Home() {
                 <p className="font-display text-2xl leading-relaxed"><Bi lang={lang} mr="जिथे श्रद्धा असते, तिथे दत्तगुरूंची कृपा असते." en="Where there is faith, there is the grace of Dattaguru." /></p>
                 <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6b32]">Shri Gurudev Datta · <Bi lang={lang} mr="राम कृष्ण हरी" en="Ram Krishna Hari" /></footer>
               </blockquote>
-              <div className="history-detail-grid grid gap-3 sm:grid-cols-2">
-                {[
-                  { icon: <Landmark size={18} />, titleMr: "मंदिराची स्थापना", titleEn: "Temple beginnings", copyMr: "या स्थानाच्या स्थापनेचे अधिकृत वर्ष उपलब्ध माहितीत नमूद केलेले नाही. पुष्टी झालेली माहिती मिळाल्यावरच येथे जोडली जाईल.", copyEn: "The official founding year is not recorded in the information currently available. It will be added only after verification." },
-                  { icon: <Sparkles size={18} />, titleMr: "स्वयंभू श्री दत्त महाराजांची कथा", titleEn: "The sacred account", copyMr: "परंपरागत कथेनुसार औदुंबर वृक्षाच्या सान्निध्यात श्री गुरुदेव दत्तांचे प्रकाशरूप दर्शन झाल्याची श्रद्धा आहे.", copyEn: "The traditional account connects the shrine with a radiant appearance of Shri Gurudev Datta near the Audumbar tree." },
-                  { icon: <ScrollText size={18} />, titleMr: "धार्मिक परंपरा", titleEn: "Religious tradition", copyMr: "गुरुवार दर्शन, आरती, पूजा आणि सेवा या भक्तीपरंपरा देवस्थानच्या दैनंदिन अनुभवाचा भाग आहेत.", copyEn: "Thursday darshan, aarti, puja and seva are part of the shrine's devotional practice." },
-                  { icon: <HandHeart size={18} />, titleMr: "मंदिर विकास व ग्रामस्थांचे योगदान", titleEn: "Development & community support", copyMr: "नवीन मंदिराचा संकल्प भक्तांच्या सहकार्याने पुढे नेला जात आहे. अधिकृत तपशील उपलब्ध झाल्यावर या विभागात वाढवले जातील.", copyEn: "The new temple vision is being supported by devotees. Further verified details will be added here when available." },
-                ].map((item) => (
-                  <article key={item.titleEn} className="history-detail-card rounded-2xl border border-[var(--border)] p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary-dark)] text-[var(--accent-light)]">{item.icon}</span>
-                    <h3 className="mt-4 font-display text-lg text-[var(--primary-dark)]"><Bi lang={lang} mr={item.titleMr} en={item.titleEn} /></h3>
-                    <p className="mt-2 text-xs leading-6 text-[var(--muted-text)]"><Bi lang={lang} mr={item.copyMr} en={item.copyEn} /></p>
-                  </article>
-                ))}
-              </div>
             </div>
+          </div>
+          <div className="history-detail-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: <Landmark size={18} />, titleMr: "मंदिराची स्थापना", titleEn: "Temple beginnings", copyMr: "या स्थानाच्या स्थापनेचे अधिकृत वर्ष उपलब्ध माहितीत नमूद केलेले नाही. पुष्टी झालेली माहिती मिळाल्यावरच येथे जोडली जाईल.", copyEn: "The official founding year is not recorded in the information currently available. It will be added only after verification." },
+              { icon: <Sparkles size={18} />, titleMr: "स्वयंभू श्री दत्त महाराजांची कथा", titleEn: "The sacred account", copyMr: "परंपरागत कथेनुसार औदुंबर वृक्षाच्या सान्निध्यात श्री गुरुदेव दत्तांचे प्रकाशरूप दर्शन झाल्याची श्रद्धा आहे.", copyEn: "The traditional account connects the shrine with a radiant appearance of Shri Gurudev Datta near the Audumbar tree." },
+              { icon: <ScrollText size={18} />, titleMr: "धार्मिक परंपरा", titleEn: "Religious tradition", copyMr: "गुरुवार दर्शन, आरती, पूजा आणि सेवा या भक्तीपरंपरा देवस्थानच्या दैनंदिन अनुभवाचा भाग आहेत.", copyEn: "Thursday darshan, aarti, puja and seva are part of the shrine's devotional practice." },
+              { icon: <HandHeart size={18} />, titleMr: "मंदिर विकास व ग्रामस्थांचे योगदान", titleEn: "Development & community support", copyMr: "नवीन मंदिराचा संकल्प भक्तांच्या सहकार्याने पुढे नेला जात आहे. अधिकृत तपशील उपलब्ध झाल्यावर या विभागात वाढवले जातील.", copyEn: "The new temple vision is being supported by devotees. Further verified details will be added here when available." },
+            ].map((item) => (
+              <article key={item.titleEn} className="history-detail-card rounded-2xl border border-[var(--border)] p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary-dark)] text-[var(--accent-light)]">{item.icon}</span>
+                <h3 className="mt-4 font-display text-lg text-[var(--primary-dark)]"><Bi lang={lang} mr={item.titleMr} en={item.titleEn} /></h3>
+                <p className="mt-2 text-xs leading-6 text-[var(--muted-text)]"><Bi lang={lang} mr={item.copyMr} en={item.copyEn} /></p>
+              </article>
+            ))}
           </div>
         </section>
 

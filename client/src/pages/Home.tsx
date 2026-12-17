@@ -65,7 +65,7 @@ const images = {
 const heroImage = { src: "/assets/hero-darshan.webp", alt: "फुलांनी सजलेले स्वयंभू श्री गुरुदेव दत्त", labelMr: "फुलांनी सजलेले मंगल दर्शन", labelEn: "A flower-adorned sacred darshan" };
 const yatraPoster = "/assets/yatra-poster.webp";
 const officialUpiId = "trust1756@iob";
-const GOOGLE_APPS_SCRIPT_WEB_APP_URL = "https://bnkibfwaqfthzzaaevnt.supabase.co/functions/v1/notice-board";
+const GOOGLE_APPS_SCRIPT_WEB_APP_URL: string = "https://bnkibfwaqfthzzaaevnt.supabase.co/functions/v1/notice-board";
 const officialInstagramUrl = "https://www.instagram.com/swaya_shri_gurudatta_devasthan?knvt=MWVvNTljcWkxYXp1Zw==";
 const officialYoutubeUrl = "https://www.youtube.com/@swayambhudatta";
 const officialWhatsappGroupUrl = "https://chat.whatsapp.com/GsHc1EdvtC7BkrLNaKo6TE?s=cl&p=a&iam=2";
@@ -77,6 +77,19 @@ const templeContacts = [
   { nameMr: "ज्ञानदेव घोरपडे", nameEn: "Dnyandev Ghorpade", phone: "9404282909", primary: false },
   { nameMr: "बलभीम ससे", nameEn: "Balbhim Sase", phone: "8698722882", primary: false },
   { nameMr: "गंगाधर महाराज गाडेकर", nameEn: "Gangadhar Maharaj Gadekar", phone: "9552040402", primary: false },
+];
+
+const committeeMembers = [
+  { sr: 1, nameMr: "श्री सीताराम श्रीधर गाडेकर", nameEn: "Shri Sitaram Shridhar Gadekar", roleMr: "अध्यक्ष", roleEn: "Adhyaksha", phone: "9763951434", displayPhone: "97639 51434" },
+  { sr: 2, nameMr: "श्री सारंगधर काशिनाथ रणसिंग", nameEn: "Shri Sarangdhar Kashinath Ransing", roleMr: "सचिव", roleEn: "Sachiv", phone: "9975788133", displayPhone: "99757 88133" },
+  { sr: 3, nameMr: "श्री राजकुमार अंबादास घोरपडे", nameEn: "Shri Rajkumar Ambadas Ghorpade", roleMr: "कार्याध्यक्ष", roleEn: "Karyadhyaksha", phone: "8208474780", displayPhone: "82084 74780" },
+  { sr: 4, nameMr: "श्री अर्जुन लहानू घोरपडे", nameEn: "Shri Arjun Lahanu Ghorpade", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "8208349293", displayPhone: "82083 49293" },
+  { sr: 5, nameMr: "श्री बलभीम मंजाबापू ससे", nameEn: "Shri Balbhim Manjabapu Sase", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "8698722882", displayPhone: "86987 22882" },
+  { sr: 6, nameMr: "श्री ज्ञानदेव किसन घोरपडे", nameEn: "Shri Dnyandev Kisan Ghorpade", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "9404282909", displayPhone: "94042 82909" },
+  { sr: 7, nameMr: "श्री अंबादास जगन्नाथ बोंगाणे", nameEn: "Shri Ambadas Jagannath Bongane", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "9834808192", displayPhone: "98348 08192" },
+  { sr: 8, nameMr: "श्री राजेंद्र लक्ष्मण घोरपडे", nameEn: "Shri Rajendra Laxman Ghorpade", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "8390540999", displayPhone: "83905 40999" },
+  { sr: 9, nameMr: "श्री ज्ञानदेव दामू घोरपडे", nameEn: "Shri Dnyandev Damu Ghorpade", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "9881321796", displayPhone: "98813 21796" },
+  { sr: 10, nameMr: "श्री संतोष दशरथ वाघ", nameEn: "Shri Santosh Dashrath Wagh", roleMr: "विश्वस्त", roleEn: "Vishwasta", phone: "9545306045", displayPhone: "95453 06045" },
 ];
 
 const aartiTexts = [
@@ -312,6 +325,7 @@ export default function Home() {
   const [highContrast, setHighContrast] = useState(false);
   const [yatraOpen, setYatraOpen] = useState(false);
   const [yatraScheduleOpen, setYatraScheduleOpen] = useState(false);
+  const [committeeOpen, setCommitteeOpen] = useState(false);
   const [announcementOpen, setAnnouncementOpen] = useState(false);
   const [announcementUnlocked, setAnnouncementUnlocked] = useState(false);
   const [announcementCode, setAnnouncementCode] = useState("");
@@ -755,6 +769,9 @@ export default function Home() {
             <button onClick={() => setYatraOpen(true)} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-4 py-2.5 text-[13px] font-bold text-[var(--cream-banner)] transition hover:bg-[var(--primary)]" aria-haspopup="dialog">
               <CalendarDays size={16} /><Bi lang={lang} mr="यात्रा माहिती" en="Yatra details" />
             </button>
+            <button onClick={() => setCommitteeOpen(true)} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--primary-dark)]/30 bg-white/70 px-4 py-2.5 text-[13px] font-bold text-[var(--primary-dark)] transition hover:bg-white" aria-haspopup="dialog">
+              <Users size={15} /><Bi lang={lang} mr="कार्यकारी माहिती" en="Committee Details" />
+            </button>
             <button onClick={openAnnouncementEditor} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--accent-dark)]/40 px-4 py-2.5 text-[13px] font-bold text-[var(--accent-dark)] transition hover:bg-white/60" aria-haspopup="dialog">
               <Pencil size={15} /><Bi lang={lang} mr="सूचना संपादित करा" en="Edit notice" />
             </button>
@@ -876,8 +893,59 @@ export default function Home() {
                 <div className="grid gap-8 md:grid-cols-2">
                   <div>
                     <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-dark)]"><Clock3 size={16} /> <Bi lang={lang} mr="दैनंदिन आरती" en="Daily aarti" /></p>
-                    <div className="space-y-4">
-                      {[{ mr: "काकड आरती", en: "Morning aarti", time: "सकाळी ६:०० · 6:00 AM" }, { mr: "दुपारची सेवा", en: "Midday seva", time: "दुपारी १२:०० · 12:00 PM" }, { mr: "सायंकाळची आरती", en: "Evening aarti", time: "सायंकाळी ७:०० · 7:00 PM" }].map((row) => <div key={row.en} className="flex items-center justify-between gap-3 border-b border-dashed border-[var(--border)] pb-3 text-sm"><span className="font-semibold text-[#5d3727]"><Bi lang={lang} mr={row.mr} en={row.en} /></span><span className="whitespace-nowrap text-xs font-bold text-[var(--accent-dark)]">{row.time}</span></div>)}
+                    <div className="space-y-3">
+                      {[
+                        {
+                          mr: "काकड आरती / मंगला आरती",
+                          en: "Kakad Aarti / Mangala Aarti",
+                          time: "पहाटे ५:०० · 5:00 AM",
+                          descMr: "पहाटे किंवा सकाळी लवकर देवाच्या जागरणासाठी केली जाणारी आरती.",
+                          descEn: "Early morning aarti performed to awaken the deity.",
+                        },
+                        {
+                          mr: "पूजा व श्रृंगार आरती",
+                          en: "Puja & Shringar Aarti",
+                          time: "सकाळी ६:०० · 6:00 AM",
+                          descMr: "सकाळच्या अभिषेक-पूजेनंतर आणि अलंकार-वस्त्र परिधान केल्यानंतरची आरती.",
+                          descEn: "Aarti after morning abhishek, puja, and adornment.",
+                        },
+                        {
+                          mr: "भोग आरती",
+                          en: "Bhog Aarti",
+                          time: "दुपारी १२:०० · 12:00 PM",
+                          descMr: "नैवेद्य दाखवताना केली जाणारी आरती.",
+                          descEn: "Aarti performed while offering midday naivedya.",
+                        },
+                        {
+                          mr: "धूप आरती (धुपारती)",
+                          en: "Dhup Aarti",
+                          time: "दुपार · Afternoon",
+                          descMr: "दुपारच्या सुमारास धूप-उदबत्तीने केली जाणारी आरती.",
+                          descEn: "Afternoon aarti offered with incense and dhoop.",
+                        },
+                        {
+                          mr: "संध्या आरती",
+                          en: "Sandhya Aarti",
+                          time: "संध्याकाळी ७:०० · 7:00 PM",
+                          descMr: "संध्याकाळी दिवेलागणीच्या वेळी केली जाणारी आरती.",
+                          descEn: "Evening aarti performed at dusk.",
+                        },
+                        {
+                          mr: "शेजारती / शयन आरती",
+                          en: "Shejarati / Shayan Aarti",
+                          time: "रात्र · Night",
+                          descMr: "रात्री देवाला निद्रेसाठी निरोप देतानाची आरती.",
+                          descEn: "Night aarti bidding rest to the deity.",
+                        },
+                      ].map((row) => (
+                        <div key={row.en} className="border-b border-dashed border-[var(--border)] pb-3 text-sm">
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="font-semibold text-[#5d3727]"><Bi lang={lang} mr={row.mr} en={row.en} /></span>
+                            <span className="whitespace-nowrap text-xs font-bold text-[var(--accent-dark)]">{row.time}</span>
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-[var(--muted-text)]"><Bi lang={lang} mr={row.descMr} en={row.descEn} /></p>
+                        </div>
+                      ))}
                     </div>
                     <button type="button" onClick={() => setAartiOpen(true)} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--accent-border)]/50 bg-[var(--surface-accent)] px-4 py-3 text-sm font-bold text-[var(--accent-dark)] transition hover:-translate-y-0.5 hover:bg-[var(--surface-warm-light)]" aria-label="Read Shri Datta aarti">
                       <ScrollText size={16} /><Bi lang={lang} mr="आरती वाचा" en="Read Aarti" />
@@ -1250,6 +1318,44 @@ export default function Home() {
       {showTop ? <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-24 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[#7d271c] shadow-lg" aria-label="Back to top"><ArrowUp size={18} /></button> : null}
 
       {yatraScheduleOpen ? <YatraScheduleModal lang={lang} onClose={() => setYatraScheduleOpen(false)} /> : null}
+      {committeeOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)]/80 p-3 backdrop-blur-md sm:p-5" role="dialog" aria-modal="true" aria-label="Committee Details" onClick={() => setCommitteeOpen(false)}>
+          <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[1.75rem] border border-[var(--accent-border)]/45 bg-[var(--surface)] p-5 text-[var(--primary-dark)] shadow-2xl sm:p-8" onClick={(event) => event.stopPropagation()}>
+            <button type="button" onClick={() => setCommitteeOpen(false)} className="absolute right-4 top-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-2" aria-label="Close committee details">
+              <X size={20} />
+            </button>
+            <p className="pr-12 text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+              <Bi lang={lang} mr="श्री सीताराम श्रीधर गाडेकर ट्रस्ट / मंडळ" en="Shri Sitaram Shridhar Gadekar Trust / Mandal" />
+            </p>
+            <h2 className="mt-2 pr-12 font-display text-3xl text-[var(--primary-dark)]">
+              <Bi lang={lang} mr="कार्यकारी माहिती" en="Committee Details" />
+            </h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {committeeMembers.map((member) => (
+                <div key={member.sr} className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-warm-light)] p-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--primary-dark)] text-xs font-bold text-[var(--accent-light)]">
+                        {member.sr}
+                      </span>
+                      <span className="rounded-full bg-[var(--surface-accent)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--accent-dark)]">
+                        <Bi lang={lang} mr={member.roleMr} en={member.roleEn} />
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-base leading-snug text-[var(--primary-dark)]">
+                      <Bi lang={lang} mr={member.nameMr} en={member.nameEn} />
+                    </p>
+                  </div>
+                  <a href={`tel:${member.phone}`} className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary-dark)] px-3.5 py-2 text-[13px] font-bold text-[var(--cream)] transition hover:bg-[var(--primary)]">
+                    <Phone size={14} />
+                    <span>{member.displayPhone}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
       {announcementOpen ? <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)]/80 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Edit Notice" onClick={() => setAnnouncementOpen(false)}>
         <form onSubmit={publishNotice} className="announcement-editor relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border border-[var(--accent-border)]/45 bg-[var(--surface)] p-6 text-[var(--primary-dark)] shadow-2xl md:p-9" onClick={(event) => event.stopPropagation()}>
           <button type="button" onClick={() => setAnnouncementOpen(false)} className="absolute right-4 top-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border)] p-2" aria-label="Close announcement editor"><X size={20} /></button>

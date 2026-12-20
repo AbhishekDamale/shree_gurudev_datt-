@@ -73,7 +73,7 @@ const mapsUrl = "https://www.google.co.in/maps/dir//7WG6%2BQ48+Shri+Kshetra+Sway
 
 const templeContacts = [
   { nameMr: "आशिष थिगळे सर", nameEn: "Ashish Thigale Sir", phone: "8766988080", primary: true },
-  { nameMr: "अर्जुन (दादा) घोरपडे", nameEn: "Arjun (Dada) Ghorpade", phone: "8208349293", primary: false },
+  { nameMr: "अर्जुन घोरपडे", nameEn: "Arjun Ghorpade", phone: "8208349293", primary: false },
   { nameMr: "ज्ञानदेव घोरपडे", nameEn: "Dnyandev Ghorpade", phone: "9404282909", primary: false },
   { nameMr: "बलभीम ससे", nameEn: "Balbhim Sase", phone: "8698722882", primary: false },
   { nameMr: "राजकुमार घोरपडे", nameEn: "Rajkumar Ghorpade", phone: "8208474780", primary: false },

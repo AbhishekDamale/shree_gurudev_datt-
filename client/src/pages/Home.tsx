@@ -1024,16 +1024,22 @@ export default function Home() {
               title={lang === "mr" ? "मंदिर व्यवस्थापन व संपर्क" : "Temple management & contact"}
               copy={lang === "mr" ? "देवस्थानची सेवा, व्यवस्था, उत्सव आणि भाविकांच्या सुविधांबाबत अधिकृत माहिती मिळवण्यासाठी मंदिराशी थेट संपर्क साधावा." : "Please contact the temple directly for verified information about seva, facilities, festivals and visitor support."}
             />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { icon: <Users size={21} />, mr: "दैनंदिन सेवा", en: "Daily seva", copyMr: "दैनंदिन पूजा, आरती आणि देवस्थानच्या व्यवस्थेबाबत अधिकृत माहिती फोनवर मिळवा.", copyEn: "Call for verified information about daily puja, aarti and temple arrangements." },
                 { icon: <Heart size={21} />, mr: "भाविक सुविधा", en: "Devotee facilities", copyMr: "निवास, भोजन, स्वच्छता आणि भाविकांच्या सोयींबाबत आधी संपर्क साधा.", copyEn: "Contact the temple in advance about accommodation, meals, cleanliness and visitor facilities." },
                 { icon: <WalletCards size={21} />, mr: "देणगी व बांधकाम", en: "Donations & construction", copyMr: "देणगी किंवा बांधकामासाठी कोणतीही माहिती अधिकृत क्रमांकावर पडताळा.", copyEn: "Verify all donation or construction information through the official phone number." },
+                { icon: <Utensils size={21} />, mr: "अन्नदानासाठी संपर्क करा", en: "Contact for Annadan", copyMr: "महाप्रसाद व अन्नदान सेवेसाठी अधिकृत ट्रस्ट क्रमांकावर संपर्क साधा.", copyEn: "Contact the official Trust number for Mahaprasad & Annadan seva.", phone: "9775757375" },
               ].map((item) => (
                 <article key={item.en} className="rounded-3xl border border-[var(--border)] bg-[var(--surface-warm)] p-7 transition hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(77,24,20,.08)]">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-dark)] text-[var(--accent-light)]">{item.icon}</span>
                   <h3 className="mt-6 font-display text-2xl text-[var(--primary-dark)]"><Bi lang={lang} mr={item.mr} en={item.en} /></h3>
                   <p className="mt-3 text-sm leading-7 text-[var(--muted-text)]"><Bi lang={lang} mr={item.copyMr} en={item.copyEn} /></p>
+                  {item.phone ? (
+                    <a href={`tel:${item.phone}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--primary-dark)] px-4 py-2 text-sm font-bold text-[var(--cream)] transition hover:bg-[var(--primary)]">
+                      <Phone size={15} /> {item.phone}
+                    </a>
+                  ) : null}
                 </article>
               ))}
             </div>

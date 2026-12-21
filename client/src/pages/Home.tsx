@@ -66,7 +66,7 @@ const heroImage = { src: "/assets/hero-darshan.webp", alt: "फुलांन�
 const yatraPoster = "/assets/yatra-poster.webp";
 const officialUpiId = "trust1756@iob";
 const GOOGLE_APPS_SCRIPT_WEB_APP_URL: string = "https://bnkibfwaqfthzzaaevnt.supabase.co/functions/v1/notice-board";
-const officialInstagramUrl = "https://www.instagram.com/swaya_shri_gurudatta_devasthan?knvt=MWVvNTljcWkxYXp1Zw==";
+const officialInstagramUrl = "https://www.instagram.com/shree_gurudevdatta_3?dmpr=MXMzNXh5cGZ3Z2JuMQ==";
 const officialYoutubeUrl = "https://www.youtube.com/@swayambhudatta";
 const officialWhatsappGroupUrl = "https://chat.whatsapp.com/GsHc1EdvtC7BkrLNaKo6TE?s=cl&p=a&iam=2";
 const mapsUrl = "https://www.google.co.in/maps/dir//7WG6%2BQ48+Shri+Kshetra+Swayambhu+Datta+Mandir,+Shingave+Keshav,+Maharashtra+414501/@18.8588848,73.677591,9z/data=!4m18!1m8!3m7!1s0x3bdca1af96ba5897:0xb6ef42e55012fbe3!2sShri+Kshetra+Swayambhu+Datta+Mandir!8m2!3d19.2769176!4d74.9103336!15sCiFzcmVlIGRhdHRhIG1hbmRpciBzaGluZ2F2ZSBrZXNoYXZaIyIhc3JlZSBkYXR0YSBtYW5kaXIgc2hpbmdhdmUga2VzaGF2kgEMaGluZHVfdGVtcGxlmgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVVJDZWpkeFJsWm5FQUXgAQD6AQQIABAi!16s%2Fg%2F11g616x3l7!4m8!1m0!1m5!1m1!1s0x3bdca1af96ba5897:0xb6ef42e55012fbe3!2m2!1d74.9103336!2d19.2769176!3e3?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D";
@@ -799,14 +799,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <button onClick={() => setYatraOpen(true)} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-4 py-2.5 text-[13px] font-bold text-[var(--cream-banner)] transition hover:bg-[var(--primary)]" aria-haspopup="dialog">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:flex-wrap">
+            <button onClick={() => setYatraOpen(true)} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-3.5 py-2.5 text-[13px] font-bold text-[var(--cream-banner)] transition hover:bg-[var(--primary)] sm:w-auto sm:px-4" aria-haspopup="dialog">
               <CalendarDays size={16} /><Bi lang={lang} mr="यात्रा माहिती" en="Yatra details" />
             </button>
-            <button onClick={() => setCommitteeOpen(true)} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--primary-dark)]/30 bg-white/70 px-4 py-2.5 text-[13px] font-bold text-[var(--primary-dark)] transition hover:bg-white" aria-haspopup="dialog">
+            <button onClick={() => setCommitteeOpen(true)} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--primary-dark)]/30 bg-white/70 px-3.5 py-2.5 text-[13px] font-bold text-[var(--primary-dark)] transition hover:bg-white sm:w-auto sm:px-4" aria-haspopup="dialog">
               <Users size={15} /><Bi lang={lang} mr="कार्यकारी माहिती" en="Committee Details" />
             </button>
-            <button onClick={openAnnouncementEditor} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--accent-dark)]/40 px-4 py-2.5 text-[13px] font-bold text-[var(--accent-dark)] transition hover:bg-white/60" aria-haspopup="dialog">
+            <button onClick={openAnnouncementEditor} className="col-span-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--accent-dark)]/40 px-4 py-2.5 text-[13px] font-bold text-[var(--accent-dark)] transition hover:bg-white/60 sm:col-span-1 sm:w-auto" aria-haspopup="dialog">
               <Pencil size={15} /><Bi lang={lang} mr="सूचना संपादित करा" en="Edit notice" />
             </button>
           </div>
@@ -1235,10 +1235,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="community" className="community-section border-y border-[var(--border)] bg-[var(--surface-warm)] px-5 py-14 lg:px-10 lg:py-32">
+        <section id="community" className="community-section overflow-hidden border-y border-[var(--border)] bg-[var(--surface-warm)] px-4 py-12 sm:px-5 lg:px-10 lg:py-16">
           <div className="content-container">
-            <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-              <div>
+            <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+              <div className="min-w-0">
                 <SectionHeading lang={lang} eyebrow={lang === "mr" ? "गावाच्या आठवणी" : "Memories of the village"} title={lang === "mr" ? "आपल्या आठवणी" : "Our memories"} copy={lang === "mr" ? "मंदिर, यात्रा, आरती आणि गावच्या परंपरांशी जोडलेल्या जुन्या आठवणी भावी पिढ्यांसाठी जतन करूया." : "Help preserve memories of the temple, festivals, aarti and village traditions for future generations."} />
                 <div className="community-promise rounded-3xl border border-[var(--accent-border)]/45 p-6 md:p-7">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-dark)] text-[var(--accent-light)]"><ImagePlus size={22} /></div>
@@ -1247,18 +1247,18 @@ export default function Home() {
                   <div className="mt-5 flex items-start gap-2 rounded-2xl bg-[var(--surface)] p-4 text-xs leading-6 text-[var(--muted-text)]"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--accent-dark)]" /><span><Bi lang={lang} mr="तुमची माहिती किंवा छायाचित्र आपोआप प्रकाशित केले जाणार नाही." en="Your information or photograph will never be published automatically." /></span></div>
                 </div>
               </div>
-              <form onSubmit={submitCommunityContribution} className="community-form rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_50px_rgba(77,24,20,.06)] md:p-8">
-                <div className="mb-6 flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-dark)] text-[var(--accent-light)]"><HandHeart size={19} /></span><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-dark)]"><Bi lang={lang} mr="योगदानाचा नमुना" en="Contribution form" /></p><h3 className="font-display text-2xl text-[var(--primary-dark)]"><Bi lang={lang} mr="ग्रामस्थांचा सहभाग" en="Community participation" /></h3></div></div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="नाव (ऐच्छिक)" en="Name (optional)" /><input name="communityName" className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
-                  <label className="grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="गाव / शहर" en="Village / city" /><input required name="communityPlace" className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
+              <form onSubmit={submitCommunityContribution} className="community-form min-w-0 w-full rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_14px_50px_rgba(77,24,20,.06)] sm:p-6 md:p-8">
+                <div className="mb-6 flex items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-dark)] text-[var(--accent-light)]"><HandHeart size={19} /></span><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-dark)]"><Bi lang={lang} mr="योगदानाचा नमुना" en="Contribution form" /></p><h3 className="font-display text-2xl text-[var(--primary-dark)]"><Bi lang={lang} mr="ग्रामस्थांचा सहभाग" en="Community participation" /></h3></div></div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="नाव (ऐच्छिक)" en="Name (optional)" /><input name="communityName" className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
+                  <label className="grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="गाव / शहर" en="Village / city" /><input required name="communityPlace" className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
                 </div>
-                <label className="mt-4 grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="छायाचित्र (ऐच्छिक)" en="Photograph (optional)" /><input name="communityPhoto" type="file" accept="image/*" className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 font-normal file:mr-3 file:rounded-full file:border-0 file:bg-[var(--surface-accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--primary-dark)]" /></label>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <label className="grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="अंदाजे वर्ष (ऐच्छिक)" en="Approximate year (optional)" /><input name="communityYear" inputMode="numeric" placeholder="उदा. १९८५" className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
-                  <label className="grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="संपर्क (ऐच्छिक)" en="Contact (optional)" /><input name="communityContact" type="tel" inputMode="tel" className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
+                <label className="mt-4 grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="छायाचित्र (ऐच्छिक)" en="Photograph (optional)" /><input name="communityPhoto" type="file" accept="image/*" className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm font-normal file:mr-3 file:rounded-full file:border-0 file:bg-[var(--surface-accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--primary-dark)]" /></label>
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="अंदाजे वर्ष (ऐच्छिक)" en="Approximate year (optional)" /><input name="communityYear" inputMode="numeric" placeholder="उदा. १९८५" className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
+                  <label className="grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="संपर्क (ऐच्छिक)" en="Contact (optional)" /><input name="communityContact" type="tel" inputMode="tel" className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
                 </div>
-                <label className="mt-4 grid gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="आठवण / कथा" en="Memory / story" /><textarea required name="communityStory" rows={5} className="resize-y rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
+                <label className="mt-4 grid min-w-0 gap-2 text-sm font-semibold text-[var(--primary-dark)]"><Bi lang={lang} mr="आठवण / कथा" en="Memory / story" /><textarea required name="communityStory" rows={5} className="w-full min-w-0 resize-y rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 font-normal outline-none focus:border-[var(--accent-dark)]" /></label>
                 <label className="mt-4 flex items-start gap-3 text-xs leading-6 text-[var(--muted-text)]"><input required name="communityConsent" type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[var(--primary-dark)]" /><span><Bi lang={lang} mr="पडताळणीनंतर माझे योगदान प्रकाशित करण्यासाठी विचारात घेतले जाऊ शकते, यास मी संमती देतो / देते." en="I consent to my contribution being considered for publication after review." /></span></label>
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center"><button type="submit" className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-5 py-3.5 text-sm font-bold text-[var(--cream)] transition hover:bg-[var(--primary)]"><Send size={16} /><Bi lang={lang} mr="योगदान तयार करा" en="Prepare contribution" /></button><p role="status" className="text-xs leading-5 text-[var(--muted-text)]">{communityNotice ? <Bi lang={lang} mr="ही प्रात्यक्षिक आवृत्ती आहे; योगदान सार्वजनिक झालेले नाही. सुरक्षित व्यवस्थापन प्रणाली जोडल्यानंतरच ते pending review मध्ये पाठवता येईल." en="This is a preview form; nothing was published. A secure management system is required before contributions can enter pending review." /> : <Bi lang={lang} mr="सर्व योगदान प्रकाशनापूर्वी तपासले जाईल." en="All contributions must be reviewed before publication." />}</p></div>
               </form>

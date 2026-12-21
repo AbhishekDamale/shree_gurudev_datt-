@@ -730,14 +730,14 @@ export default function Home() {
             <p className="hero-reveal mt-7 max-w-xl text-[16px] leading-8 text-[var(--cream-muted)]/75">
               <Bi lang={lang} mr="उंबराच्या सावलीत दत्तगुरूंनी प्रकाशरूपाने दर्शन दिलेले हे श्रद्धास्थान — दर गुरुवारी असंख्य भाविकांच्या भक्तीने उजळते." en="A sacred place where Dattaguru is believed to have appeared as light beneath the Audumbar tree — illuminated by the devotion of countless visitors every Thursday." />
             </p>
-            <div className="hero-reveal hero-actions mt-9 flex flex-wrap gap-3">
-              <a href="#darshan" className="group inline-flex items-center gap-3 rounded-full bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-[var(--primary-dark)] transition hover:-translate-y-1 hover:bg-[var(--accent-light)]">
+            <div className="hero-reveal hero-actions mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+              <a href="#darshan" className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--primary-dark)] transition hover:-translate-y-1 hover:bg-[var(--accent-light)] sm:w-auto sm:gap-3 sm:px-5 sm:py-3.5">
                 <Bi lang={lang} mr="दर्शनाची माहिती" en="Darshan information" /><ArrowRight size={17} className="transition group-hover:translate-x-1" />
               </a>
-              <a href="#story" className="inline-flex items-center gap-2 rounded-full border border-[#edcf91]/35 px-5 py-3.5 text-sm font-semibold text-[var(--cream-muted)] transition hover:bg-white/10">
+              <a href="#story" className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#edcf91]/35 px-4 py-3 text-sm font-semibold text-[var(--cream-muted)] transition hover:bg-white/10 sm:w-auto sm:px-5 sm:py-3.5">
                 <ScrollText size={17} /><Bi lang={lang} mr="देवस्थानाबद्दल" en="About the temple" /><ArrowUpRight size={15} />
               </a>
-              <button type="button" onClick={() => setYatraScheduleOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/55 bg-[var(--accent)]/10 px-5 py-3.5 text-sm font-semibold text-[var(--cream-muted)] transition hover:-translate-y-1 hover:bg-[var(--accent)]/20">
+              <button type="button" onClick={() => setYatraScheduleOpen(true)} className="col-span-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--accent)]/55 bg-[var(--accent)]/10 px-5 py-3 text-sm font-semibold text-[var(--cream-muted)] transition hover:-translate-y-1 hover:bg-[var(--accent)]/20 sm:col-span-1 sm:w-auto sm:py-3.5">
                 <CalendarDays size={17} /><Bi lang={lang} mr="वार्षिक यात्रा" en="Annual yatra" /><ArrowUpRight size={15} />
               </button>
             </div>
@@ -803,11 +803,11 @@ export default function Home() {
             <button onClick={() => setYatraOpen(true)} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-3.5 py-2.5 text-[13px] font-bold text-[var(--cream-banner)] transition hover:bg-[var(--primary)] sm:w-auto sm:px-4" aria-haspopup="dialog">
               <CalendarDays size={16} /><Bi lang={lang} mr="यात्रा माहिती" en="Yatra details" />
             </button>
-            <button onClick={() => setCommitteeOpen(true)} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--primary-dark)]/30 bg-white/70 px-3.5 py-2.5 text-[13px] font-bold text-[var(--primary-dark)] transition hover:bg-white sm:w-auto sm:px-4" aria-haspopup="dialog">
-              <Users size={15} /><Bi lang={lang} mr="कार्यकारी माहिती" en="Committee Details" />
-            </button>
-            <button onClick={openAnnouncementEditor} className="col-span-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--accent-dark)]/40 px-4 py-2.5 text-[13px] font-bold text-[var(--accent-dark)] transition hover:bg-white/60 sm:col-span-1 sm:w-auto" aria-haspopup="dialog">
+            <button onClick={openAnnouncementEditor} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--accent-dark)]/40 px-3.5 py-2.5 text-[13px] font-bold text-[var(--accent-dark)] transition hover:bg-white/60 sm:w-auto sm:px-4" aria-haspopup="dialog">
               <Pencil size={15} /><Bi lang={lang} mr="सूचना संपादित करा" en="Edit notice" />
+            </button>
+            <button onClick={() => setCommitteeOpen(true)} className="col-span-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--primary-dark)]/30 bg-white/70 px-4 py-2.5 text-[13px] font-bold text-[var(--primary-dark)] transition hover:bg-white sm:col-span-1 sm:w-auto" aria-haspopup="dialog">
+              <Users size={15} /><Bi lang={lang} mr="कार्यकारी माहिती" en="Committee Details" />
             </button>
           </div>
         </div>
